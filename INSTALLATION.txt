@@ -1,0 +1,25 @@
+INSTALACION
+
+1. Instalar Docker Desktop.
+
+2. Abrir PowerShell en la carpeta del proyecto.
+
+3. Construir contenedores:
+   docker compose build
+
+4. Levantar servicios:
+   docker compose up -d
+
+5. Verificar:
+   docker ps
+
+6. Descargar modelo:
+   docker exec -it agente_ollama bash
+   ollama pull deepseek-r1:8b
+   exit
+
+7. Abrir:
+   Frontend: http://localhost:3000
+   Backend: http://localhost:8000/health
+
+8. Probar chat desde la interfaz web.
