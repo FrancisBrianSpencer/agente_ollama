@@ -8,16 +8,24 @@ services:
       - ./backend/.env
     volumes:
       - ./backend:/app
+      - ./data:/data
+      - ./uploads:/uploads
     depends_on:
       - ollama
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+
     container_name: agente_frontend
+
     ports:
       - "3000:3000"
-    volumes:
-      - ./frontend:/app
+
+    # comenta esto temporalmente
+    # volumes:
+    #   - ./frontend:/app
+
     depends_on:
       - backend
 
