@@ -3,7 +3,10 @@ import duckdb
 
 class DuckDBManager:
     def __init__(self):
-        self.connection = duckdb.connect('/data/analytics.duckdb')
+        self.connection = duckdb.connect(
+        "/data/analytics.duckdb",
+        read_only=False
+    )
 
     def sanitize_table_name(self,name: str) -> str:
         return re.sub(r"[^a-zA-Z0-9_]", "_", name)
